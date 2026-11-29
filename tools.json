@@ -1,0 +1,2818 @@
+{
+  "tools": [
+    {
+      "name": "discover_entities",
+      "title": "Explore topics and qualities",
+      "description": "Search published topics, qualities, articles and Pulses by situation and relevance. kind filters the entity type. include_preparation returns up to three topic or Pulse matches with exact slugs, revisions and complete ordered quality inventories. Results include links and pagination through nextOffset. No account required.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "default": "",
+            "type": "string",
+            "maxLength": 160
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "topic",
+              "quality",
+              "article",
+              "pulse"
+            ]
+          },
+          "offset": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "include_preparation": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "title": "Explore topics and qualities"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "releaseId": {
+            "type": "string"
+          },
+          "snapshotId": {
+            "type": "string"
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "topic",
+                        "quality",
+                        "article",
+                        "pulse"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "id"
+                  ],
+                  "additionalProperties": {}
+                },
+                "label": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "revision": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "selectionGuide": {
+                  "type": "string"
+                },
+                "interpretationGuide": {
+                  "type": "object",
+                  "properties": {
+                    "selections": {
+                      "type": "string"
+                    },
+                    "cornerValue": {
+                      "type": "string"
+                    },
+                    "hidden": {
+                      "type": "string"
+                    },
+                    "participation": {
+                      "type": "string"
+                    },
+                    "topicFit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "hidden",
+                    "participation",
+                    "topicFit"
+                  ],
+                  "additionalProperties": {}
+                },
+                "pulseContext": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "fictional_practice",
+                        "news_or_cultural_moment"
+                      ]
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "description"
+                  ],
+                  "additionalProperties": {}
+                },
+                "meaning": {
+                  "type": "object",
+                  "properties": {
+                    "definition": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "string"
+                    },
+                    "aliases": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "definitionSource": {
+                      "type": "string",
+                      "enum": [
+                        "shared_quality",
+                        "topic_assignment",
+                        "pulse_inventory",
+                        "unavailable"
+                      ]
+                    },
+                    "exampleSource": {
+                      "type": "string",
+                      "enum": [
+                        "shared_quality",
+                        "topic_assignment",
+                        "pulse_inventory",
+                        "unavailable"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "definition",
+                    "example",
+                    "aliases"
+                  ],
+                  "additionalProperties": {}
+                },
+                "preparation": {
+                  "type": "object",
+                  "properties": {
+                    "topic_slug": {
+                      "type": "string"
+                    },
+                    "topic_revision": {
+                      "type": "string"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "assignmentId": {
+                            "type": "string"
+                          },
+                          "qualityRef": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "topic",
+                                      "quality",
+                                      "article",
+                                      "pulse"
+                                    ]
+                                  },
+                                  "id": {
+                                    "type": "string",
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "id"
+                                ],
+                                "additionalProperties": {}
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "position": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "key": {
+                            "type": "string"
+                          },
+                          "definition": {
+                            "type": "string"
+                          },
+                          "example": {
+                            "type": "string"
+                          },
+                          "definitionSource": {
+                            "type": "string",
+                            "enum": [
+                              "shared_quality",
+                              "topic_assignment",
+                              "pulse_inventory",
+                              "unavailable"
+                            ]
+                          },
+                          "exampleSource": {
+                            "type": "string",
+                            "enum": [
+                              "shared_quality",
+                              "topic_assignment",
+                              "pulse_inventory",
+                              "unavailable"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "assignmentId",
+                          "qualityRef",
+                          "position",
+                          "label",
+                          "key",
+                          "definition",
+                          "example"
+                        ],
+                        "additionalProperties": {}
+                      }
+                    },
+                    "prepareUrl": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "topic_slug",
+                    "topic_revision",
+                    "items",
+                    "prepareUrl"
+                  ],
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "ref",
+                "label",
+                "href",
+                "revision",
+                "summary"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "nextOffset": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "releaseId",
+          "snapshotId",
+          "entities",
+          "nextOffset"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "read_entity",
+      "title": "Read a topic or resource",
+      "description": "Read one published entity by kind and ID. Topics and Pulses include their complete ordered quality inventory, preparation keys, contextual meanings and current revision. No account required.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "topic",
+                  "quality",
+                  "article",
+                  "pulse"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "ref"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "title": "Read a topic or resource"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "releaseId": {
+            "type": "string"
+          },
+          "snapshotId": {
+            "type": "string"
+          },
+          "entity": {
+            "type": "object",
+            "properties": {
+              "ref": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "topic",
+                      "quality",
+                      "article",
+                      "pulse"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id"
+                ],
+                "additionalProperties": {}
+              },
+              "label": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "selectionGuide": {
+                "type": "string"
+              },
+              "interpretationGuide": {
+                "type": "object",
+                "properties": {
+                  "selections": {
+                    "type": "string"
+                  },
+                  "cornerValue": {
+                    "type": "string"
+                  },
+                  "hidden": {
+                    "type": "string"
+                  },
+                  "participation": {
+                    "type": "string"
+                  },
+                  "topicFit": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "hidden",
+                  "participation",
+                  "topicFit"
+                ],
+                "additionalProperties": {}
+              },
+              "pulseContext": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "fictional_practice",
+                      "news_or_cultural_moment"
+                    ]
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "description"
+                ],
+                "additionalProperties": {}
+              },
+              "meaning": {
+                "type": "object",
+                "properties": {
+                  "definition": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "string"
+                  },
+                  "aliases": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "definitionSource": {
+                    "type": "string",
+                    "enum": [
+                      "shared_quality",
+                      "topic_assignment",
+                      "pulse_inventory",
+                      "unavailable"
+                    ]
+                  },
+                  "exampleSource": {
+                    "type": "string",
+                    "enum": [
+                      "shared_quality",
+                      "topic_assignment",
+                      "pulse_inventory",
+                      "unavailable"
+                    ]
+                  }
+                },
+                "required": [
+                  "definition",
+                  "example",
+                  "aliases"
+                ],
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "ref",
+              "label",
+              "href",
+              "revision",
+              "summary"
+            ],
+            "additionalProperties": {}
+          },
+          "inventoryGuide": {
+            "type": "string"
+          },
+          "topicSlug": {
+            "type": "string"
+          },
+          "inventoryRevision": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "assignmentId": {
+                  "type": "string"
+                },
+                "qualityRef": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "topic",
+                            "quality",
+                            "article",
+                            "pulse"
+                          ]
+                        },
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "id"
+                      ],
+                      "additionalProperties": {}
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "position": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "label": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "definition": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "string"
+                },
+                "definitionSource": {
+                  "type": "string",
+                  "enum": [
+                    "shared_quality",
+                    "topic_assignment",
+                    "pulse_inventory",
+                    "unavailable"
+                  ]
+                },
+                "exampleSource": {
+                  "type": "string",
+                  "enum": [
+                    "shared_quality",
+                    "topic_assignment",
+                    "pulse_inventory",
+                    "unavailable"
+                  ]
+                }
+              },
+              "required": [
+                "assignmentId",
+                "qualityRef",
+                "position",
+                "label",
+                "key",
+                "definition",
+                "example"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "prepareUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "releaseId",
+          "snapshotId",
+          "entity"
+        ],
+        "additionalProperties": {},
+        "anyOf": [
+          {
+            "properties": {
+              "entity": {
+                "properties": {
+                  "ref": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "topic",
+                          "pulse"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "topicSlug",
+              "inventoryRevision",
+              "items",
+              "prepareUrl"
+            ]
+          },
+          {
+            "properties": {
+              "entity": {
+                "properties": {
+                  "ref": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "quality",
+                          "article"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "find_connections",
+      "title": "Explore related topics and resources",
+      "description": "Explore named public relationships in either direction. Follow topic qualities, related inquiries and connected reading to find the next useful step.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "topic",
+                  "quality",
+                  "article",
+                  "pulse"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          "predicates": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "uses_quality",
+                "related_topic",
+                "references_topic",
+                "related_content"
+              ]
+            }
+          },
+          "direction": {
+            "default": "both",
+            "type": "string",
+            "enum": [
+              "in",
+              "out",
+              "both"
+            ]
+          },
+          "limit": {
+            "default": 20,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "ref"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "title": "Explore related topics and resources"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "releaseId": {
+            "type": "string"
+          },
+          "snapshotId": {
+            "type": "string"
+          },
+          "connections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "entity": {
+                  "type": "object",
+                  "properties": {
+                    "ref": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "topic",
+                            "quality",
+                            "article",
+                            "pulse"
+                          ]
+                        },
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "id"
+                      ],
+                      "additionalProperties": {}
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "href": {
+                      "type": "string"
+                    },
+                    "revision": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "selectionGuide": {
+                      "type": "string"
+                    },
+                    "interpretationGuide": {
+                      "type": "object",
+                      "properties": {
+                        "selections": {
+                          "type": "string"
+                        },
+                        "cornerValue": {
+                          "type": "string"
+                        },
+                        "hidden": {
+                          "type": "string"
+                        },
+                        "participation": {
+                          "type": "string"
+                        },
+                        "topicFit": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "hidden",
+                        "participation",
+                        "topicFit"
+                      ],
+                      "additionalProperties": {}
+                    },
+                    "pulseContext": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "fictional_practice",
+                            "news_or_cultural_moment"
+                          ]
+                        },
+                        "description": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "description"
+                      ],
+                      "additionalProperties": {}
+                    },
+                    "meaning": {
+                      "type": "object",
+                      "properties": {
+                        "definition": {
+                          "type": "string"
+                        },
+                        "example": {
+                          "type": "string"
+                        },
+                        "aliases": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "definitionSource": {
+                          "type": "string",
+                          "enum": [
+                            "shared_quality",
+                            "topic_assignment",
+                            "pulse_inventory",
+                            "unavailable"
+                          ]
+                        },
+                        "exampleSource": {
+                          "type": "string",
+                          "enum": [
+                            "shared_quality",
+                            "topic_assignment",
+                            "pulse_inventory",
+                            "unavailable"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "definition",
+                        "example",
+                        "aliases"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "ref",
+                    "label",
+                    "href",
+                    "revision",
+                    "summary"
+                  ],
+                  "additionalProperties": {}
+                },
+                "relationship": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "topic",
+                            "quality",
+                            "article",
+                            "pulse"
+                          ]
+                        },
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "id"
+                      ],
+                      "additionalProperties": {}
+                    },
+                    "target": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "topic",
+                            "quality",
+                            "article",
+                            "pulse"
+                          ]
+                        },
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "id"
+                      ],
+                      "additionalProperties": {}
+                    },
+                    "predicate": {
+                      "type": "string",
+                      "enum": [
+                        "uses_quality",
+                        "related_topic",
+                        "references_topic",
+                        "related_content"
+                      ]
+                    },
+                    "position": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "assignmentId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "inventoryRevision": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "basis": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "source",
+                    "target",
+                    "predicate",
+                    "position",
+                    "assignmentId",
+                    "inventoryRevision",
+                    "basis",
+                    "reason"
+                  ],
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "entity",
+                "relationship"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "meaning": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "releaseId",
+          "snapshotId",
+          "connections",
+          "nextCursor",
+          "meaning"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "prepare_session",
+      "title": "Prepare your starting perspective",
+      "description": "Prepare or edit a private account draft using the exact current inventory revision and quality keys. Every save requires a UUID request_id, reused only for identical retries. Returns the saved preview, version and content hash, with an interactive quality picker in supported hosts. resume: true with draft_id returns the existing preview without changes or a request_id. Requires account authorization. Does not create an invitation or send messages.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "resume": {
+            "type": "boolean",
+            "const": true
+          },
+          "draft_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "draft_version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Required for every new draft or edit. Generate a UUID and retain it for identical retries. Omit only when resume is true."
+          },
+          "topic_slug": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "topic_revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "quality_keys": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "session_context": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Prepare your starting perspective"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://oscillian/quality-picker"
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "draft_prepared"
+          },
+          "draft_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "draft_version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "content_hash": {
+            "type": "string"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviewUrl": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "object",
+            "properties": {
+              "public_pulse": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "topic": {
+                "type": "string"
+              },
+              "topic_revision": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "qualityId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "label",
+                    "qualityId"
+                  ],
+                  "additionalProperties": {}
+                }
+              },
+              "title": {
+                "type": "string"
+              },
+              "session_context": {
+                "type": "string"
+              },
+              "quality_keys": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "context": {
+                "type": "array",
+                "items": {}
+              }
+            },
+            "required": [
+              "topic",
+              "topic_revision",
+              "items",
+              "title",
+              "session_context",
+              "quality_keys",
+              "context"
+            ],
+            "additionalProperties": {}
+          },
+          "next": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "draft_id",
+          "draft_version",
+          "content_hash",
+          "session_id",
+          "reviewUrl",
+          "preview",
+          "next"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "create_session",
+      "title": "Create an invitation",
+      "description": "Create a session and invitation from the specified saved draft version and content hash. Requires account authorization with create_session permission. Returns the respondent invitation, editable invitation message and private creator results URL. Respondents need no account; creator selections remain private. Sends no messages. Identical version/hash retries are idempotent.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "draft_version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "content_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "confirm_creation": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "draft_id",
+          "draft_version",
+          "content_hash"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Create an invitation"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "created"
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "invitation_url": {
+            "type": "string"
+          },
+          "results_url": {
+            "type": "string"
+          },
+          "handoff": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "editable": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "message",
+              "editable"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "status",
+          "session_id",
+          "invitation_url",
+          "results_url",
+          "handoff"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "read_session_results",
+      "title": "Explore your Four Corners",
+      "description": "Read a session owned by the connected account, including captured vocabulary, starting perspective, contributions, comments and Four Corners. All saved contributions form one result; counts represent saved contributions. Includes the private results URL and an interactive Four Corners view in supported hosts. Requires owner authorization; a respondent invitation does not grant access.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "title": "Explore your Four Corners"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://oscillian/four-corners"
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "public_pulse": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "results_path": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "results_path"
+                ],
+                "additionalProperties": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "format": {
+            "type": "string",
+            "const": "oscillian-session"
+          },
+          "version": {
+            "type": "number",
+            "const": 1
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "created": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "introduction": {
+            "type": "string"
+          },
+          "context": {
+            "type": "array",
+            "items": {}
+          },
+          "topic": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "revision"
+            ],
+            "additionalProperties": {}
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "position": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "definition": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "position"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "starting_selections": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "creator": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": {}
+          },
+          "participation": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "lineage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": {}
+            }
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "download_path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "download_path"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "contributions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "selections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "name": {
+                  "type": "string"
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "created": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "selections",
+                "name",
+                "comment",
+                "created"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "total_contributions": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "included_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "corners": {
+                "type": "object",
+                "properties": {
+                  "Aligned": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "position": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "definition": {
+                          "type": "string"
+                        },
+                        "example": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "label",
+                        "position",
+                        "count"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  },
+                  "Revealed": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "position": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "definition": {
+                          "type": "string"
+                        },
+                        "example": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "label",
+                        "position",
+                        "count"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  },
+                  "Hidden": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "position": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "definition": {
+                          "type": "string"
+                        },
+                        "example": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "label",
+                        "position",
+                        "count"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  },
+                  "Untapped": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "position": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "definition": {
+                          "type": "string"
+                        },
+                        "example": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "label",
+                        "position",
+                        "count"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  }
+                },
+                "required": [
+                  "Aligned",
+                  "Revealed",
+                  "Hidden",
+                  "Untapped"
+                ],
+                "additionalProperties": {}
+              },
+              "summaries": {
+                "type": "object",
+                "properties": {
+                  "Aligned": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "total": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "percent": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count",
+                      "total",
+                      "percent"
+                    ],
+                    "additionalProperties": {}
+                  },
+                  "Revealed": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "total": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "percent": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count",
+                      "total",
+                      "percent"
+                    ],
+                    "additionalProperties": {}
+                  },
+                  "Hidden": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "total": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "percent": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count",
+                      "total",
+                      "percent"
+                    ],
+                    "additionalProperties": {}
+                  },
+                  "Untapped": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "total": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "percent": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "count",
+                      "total",
+                      "percent"
+                    ],
+                    "additionalProperties": {}
+                  }
+                },
+                "required": [
+                  "Aligned",
+                  "Revealed",
+                  "Hidden",
+                  "Untapped"
+                ],
+                "additionalProperties": {}
+              },
+              "frequency": {
+                "type": "object",
+                "properties": {
+                  "Aligned": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "position": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "definition": {
+                          "type": "string"
+                        },
+                        "example": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "label",
+                        "position",
+                        "count"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  },
+                  "Revealed": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "position": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "definition": {
+                          "type": "string"
+                        },
+                        "example": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "label",
+                        "position",
+                        "count"
+                      ],
+                      "additionalProperties": {}
+                    }
+                  }
+                },
+                "required": [
+                  "Aligned",
+                  "Revealed"
+                ],
+                "additionalProperties": {}
+              },
+              "maxCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "corners",
+              "summaries",
+              "frequency",
+              "maxCount"
+            ],
+            "additionalProperties": {}
+          },
+          "service": {
+            "type": "string",
+            "const": "Oscillian"
+          },
+          "results_url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "format",
+          "version",
+          "session_id",
+          "created",
+          "title",
+          "introduction",
+          "context",
+          "topic",
+          "items",
+          "starting_selections",
+          "creator",
+          "participation",
+          "lineage",
+          "attachments",
+          "contributions",
+          "total_contributions",
+          "included_count",
+          "result",
+          "service",
+          "results_url"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "list_sessions",
+      "title": "Find your feedback sessions",
+      "description": "Find your saved drafts and sessions, with response counts and latest response dates. Use query, pagination and include_trash to manage daily work.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "query": {
+            "default": "",
+            "type": "string",
+            "maxLength": 200
+          },
+          "offset": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "default": 20,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "include_trash": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "title": "Find your feedback sessions"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "activity_at": {
+                      "type": "number"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "const": "draft"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "updated": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "activity_at",
+                    "kind",
+                    "version",
+                    "updated"
+                  ],
+                  "additionalProperties": {}
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "activity_at": {
+                      "type": "number"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "const": "session"
+                    },
+                    "created": {
+                      "type": "number"
+                    },
+                    "closed": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "const": 0
+                        },
+                        {
+                          "type": "number",
+                          "const": 1
+                        }
+                      ]
+                    },
+                    "trashed": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "const": 0
+                        },
+                        {
+                          "type": "number",
+                          "const": 1
+                        }
+                      ]
+                    },
+                    "favorite": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "const": 0
+                        },
+                        {
+                          "type": "number",
+                          "const": 1
+                        }
+                      ]
+                    },
+                    "control_version": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "response_count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "latest_response_at": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "activity_at",
+                    "kind",
+                    "created",
+                    "closed",
+                    "trashed",
+                    "favorite",
+                    "control_version",
+                    "response_count",
+                    "latest_response_at"
+                  ],
+                  "additionalProperties": {}
+                }
+              ]
+            }
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "total",
+          "entries",
+          "offset",
+          "next_offset"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "read_draft",
+      "title": "Read your saved draft",
+      "description": "Read your saved draft and its current version before continuing from browser or chat.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "draft_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "title": "Read your saved draft"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "draft_prepared"
+          },
+          "draft_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "draft_version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "content_hash": {
+            "type": "string"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviewUrl": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "object",
+            "properties": {
+              "public_pulse": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "topic": {
+                "type": "string"
+              },
+              "topic_revision": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "qualityId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "label",
+                    "qualityId"
+                  ],
+                  "additionalProperties": {}
+                }
+              },
+              "title": {
+                "type": "string"
+              },
+              "session_context": {
+                "type": "string"
+              },
+              "quality_keys": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "context": {
+                "type": "array",
+                "items": {}
+              }
+            },
+            "required": [
+              "topic",
+              "topic_revision",
+              "items",
+              "title",
+              "session_context",
+              "quality_keys",
+              "context"
+            ],
+            "additionalProperties": {}
+          },
+          "next": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "draft_id",
+          "draft_version",
+          "content_hash",
+          "session_id",
+          "reviewUrl",
+          "preview",
+          "next"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "read_invitation",
+      "title": "Retrieve your invitation",
+      "description": "Retrieve an existing owned session invitation, its open/closed status and the website embed URL and HTML when enabled. Sends no messages.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "title": "Retrieve your invitation"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "embed": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "url": {
+                "type": "string"
+              },
+              "html": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "enabled"
+            ],
+            "additionalProperties": {}
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "invitation_url": {
+            "type": "string"
+          },
+          "closed": {
+            "type": "boolean"
+          },
+          "trashed": {
+            "type": "boolean"
+          },
+          "created": {
+            "type": "number"
+          },
+          "expires_at": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "revoked_at": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "embed",
+          "session_id",
+          "invitation_url",
+          "closed",
+          "trashed",
+          "created",
+          "expires_at",
+          "revoked_at"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "manage_session",
+      "title": "Manage your feedback session",
+      "description": "Change an owned session: favourite, close/reopen responses, move to trash, restore, withdraw_public from combined Pulse results, or enable/disable website embeds. Requires the current control_version as version. Embed access is independent of invitation access. Closing or trashing does not withdraw publication.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "favorite",
+              "unfavorite",
+              "close",
+              "reopen",
+              "trash",
+              "restore",
+              "withdraw_public",
+              "enable_embed",
+              "disable_embed"
+            ]
+          }
+        },
+        "required": [
+          "session_id",
+          "version",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true,
+        "title": "Manage your feedback session"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "favorite",
+              "unfavorite",
+              "close",
+              "reopen",
+              "trash",
+              "restore",
+              "withdraw_public",
+              "enable_embed",
+              "disable_embed"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "session_id",
+          "action",
+          "version"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "submit_contribution",
+      "title": "Submit your perspective",
+      "description": "Save a contribution using a creator-shared invitation and exact captured quality IDs. Name and comment are optional. Eligible Pulse responses publish quality totals; names and comments remain within the session. The receipt includes a public withdrawal link. request_id identifies an identical retry. Requires an open invitation, not an account.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "invitation_url": {
+            "type": "string",
+            "maxLength": 500,
+            "format": "uri"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "item_ids": {
+            "minItems": 1,
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "name": {
+            "default": "",
+            "type": "string",
+            "maxLength": 100
+          },
+          "comment": {
+            "default": "",
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "invitation_url",
+          "request_id",
+          "item_ids"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "title": "Submit your perspective"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "saved"
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "contribution_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "created": {
+            "type": "number"
+          },
+          "public_results_path": {
+            "type": "string"
+          },
+          "withdrawal_path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "session_id",
+          "contribution_id",
+          "created"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    {
+      "name": "read_response_brief",
+      "title": "Read an invitation brief",
+      "description": "Read the captured brief and complete quality inventory for a creator-shared respondent invitation. Creator selections and other contributions stay hidden. Includes an interactive response picker in supported hosts. Requires a valid invitation, not an account.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "invitation_url": {
+            "type": "string",
+            "maxLength": 500,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "invitation_url"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "title": "Read an invitation brief"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "_meta": {
+        "ui": {
+          "resourceUri": "ui://oscillian/quality-picker"
+        }
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "publication": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "notice": {
+                    "type": "string"
+                  },
+                  "results_path": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "notice",
+                  "results_path"
+                ],
+                "additionalProperties": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "introduction": {
+            "type": "string"
+          },
+          "context_links": {
+            "type": "array",
+            "items": {}
+          },
+          "topic": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "revision"
+            ],
+            "additionalProperties": {}
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "position": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "definition": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "position"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "url"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "instructions": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "title",
+          "introduction",
+          "context_links",
+          "topic",
+          "items",
+          "files",
+          "instructions"
+        ],
+        "additionalProperties": {}
+      }
+    }
+  ]
+}
