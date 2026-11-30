@@ -1,5 +1,7 @@
 # Oscillian
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tiltinplex/oscillian-mcp)
+
 ## Turn Blind Spots Into Breakthroughs
 
 **Discover how other people experience what matters to you, with your AI alongside you.**
