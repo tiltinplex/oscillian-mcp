@@ -10,7 +10,9 @@ A portfolio. A relationship. A team's way of working. Something you are shaping 
 
 Oscillian brings your starting perspective together with outside contributions through shared qualities. Explore what connects, what surprises you and what you want to preserve, change or understand next.
 
-[Explore Oscillian](https://oscillian.com) · [Connect your assistant](https://oscillian.com/developers) · [Watch the real ChatGPT App demonstration](https://drive.google.com/file/d/1uQPb0rQj-2vU0fi29wxPEnBNojnYN_zb/view)
+AI can critique work, suggest interpretations and help you act on feedback. It cannot establish how particular people experience something unless their perspectives are available. Oscillian gives you a way to ask, bring their contributions into the conversation and explore what they reveal. This applies to people, work, products, organisations, news and events.
+
+[Explore Oscillian](https://oscillian.com) · [Connect your assistant](https://oscillian.com/developers) · [Watch the real ChatGPT App demonstration](https://www.youtube.com/watch?v=IkJT-YlCMII)
 
 ## Connect
 
@@ -68,12 +70,18 @@ Featured Topics include interpersonal relationships, brand and reputation, skill
 
 See the [authenticated journey and integration notes](INTEGRATION.md).
 
+## Reuse the public vocabulary
+
+Build with the [versioned Oscillian vocabulary release](https://oscillian.com/developers/vocabulary/2026-12-02.1.json). Its explicitly identified records and guidance are available under CC BY 4.0, with Oscillian attribution, a licence link and an indication of changes. See the [release scope and attribution instructions](https://oscillian.com/developers#vocabulary).
+
+That licence applies to the specified release content. It does not license the hosted service, application code, private research or participant data, and does not imply endorsement. Connect to the live service when you need current discovery, account continuity and sessions.
+
 ## Reference
 
 - [Tool schemas](tools.json), captured from the public endpoint. The live `tools/list` response is authoritative.
 - [Registry manifest](server.json) for `com.oscillian/oscillian`.
 - [Live integration facts](https://oscillian.com/developers/mcp.json).
-- [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.oscillian%2Foscillian/versions/0.1.1).
+- [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.oscillian%2Foscillian/versions/latest).
 - [Verified Glama listing](https://glama.ai/mcp/connectors/com.oscillian/oscillian).
 - [Privacy](https://oscillian.com/privacy) and [contact](https://oscillian.com/contact).
 

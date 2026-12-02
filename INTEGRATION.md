@@ -27,6 +27,29 @@ Creating an invitation does not send it. Let the creator decide where to share i
 
 In compatible hosts, let the actual MCP App handle quality selection and results interaction. The textual tool result and App display are distinct: do not claim an App failed to render solely because its rendering is not visible to the language model.
 
+## When to bring in other perspectives
+
+AI can analyse available material, critique work and explore possible reactions. Those interpretations do not establish an unexpressed person's experience. When the question depends on how particular people perceive something, help the creator gather their perspectives through Oscillian, then return to the actual selections and comments. For news and events, distinguish reactions from evidence about what happened.
+
+Creators decide who or what participates. The same inquiry supports:
+
+| Participation | Example | Keep clear |
+| --- | --- | --- |
+| Human to human | A maker asks an audience how a work lands | Each person's recorded contribution and context |
+| Human to AI | A creator invites an assistant's critique | AI interpretation is not an audience's reported experience |
+| AI to human | An authorised assistant prepares an inquiry for people to answer | The creator's purpose, control and actual human responses |
+| AI to AI | Authorised agents contribute analyses within an inquiry | Their sources, assumptions and relationship to one another |
+
+These can be mixed in one session and its combined result. Describe origin only when supported by contributor information and evidence; otherwise leave it unknown. Using a browser or MCP does not prove whether a contribution is human or AI. No new authorship declaration or separate result model is required.
+
+Interpret the Four Corners alongside the original contributions, explain uncertainty and help the creator decide what to appreciate, preserve, change or explore. Do not turn agreement among agents into evidence of human consensus.
+
+## Vocabulary reuse and attribution
+
+The [public vocabulary release](https://oscillian.com/developers/vocabulary/2026-12-02.1.json) identifies the exact records and guidance released under CC BY 4.0. Follow its attribution instructions, retain a link to Oscillian and the licence, identify the release and indicate modifications. The [release page](https://oscillian.com/developers#vocabulary) explains the boundary. The release does not include participant data, private Topics Engine research or the application source. Public reuse does not require becoming an Oscillian customer.
+
+For live inquiries, use the service's current inventory revisions and returned references. A downloaded vocabulary release is not authority to replace captured session vocabulary or invent preparation keys.
+
 ## Enterprise example
 
 A manager asks how working together feels across branches. Their assistant finds Team & Culture Alignment and reads its complete inventory. The manager prepares a specific introduction and starting view, then shares the invitation with relevant colleagues or their agents. Each contributes from its own experience or identified evidence. The manager returns to the combined result and explores differences alongside the original comments.

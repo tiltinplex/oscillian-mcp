@@ -3,8 +3,17 @@
   "name": "com.oscillian/oscillian",
   "description": "Oscillian: discover how others experience what matters to you, with your AI alongside you.",
   "title": "Oscillian",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://oscillian.com/developers",
+  "icons": [
+    {
+      "src": "https://oscillian.com/android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
