@@ -3,7 +3,7 @@
     {
       "name": "discover_entities",
       "title": "Explore topics and qualities",
-      "description": "Search published topics, qualities, articles and Pulses by situation and relevance. kind filters the entity type. include_preparation returns up to three topic or Pulse matches with exact slugs, revisions and complete ordered quality inventories. Results include links and pagination through nextOffset. No account required.",
+      "description": "Find a fitting inquiry when someone wants to understand how they, their work or a shared moment come across. Search published topics, qualities, articles and Pulses. kind filters the entity type. include_preparation returns up to three topic or Pulse matches with exact slugs, revisions and complete ordered quality inventories. Results include links and pagination through nextOffset. No account required.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -71,6 +71,35 @@
           },
           "snapshotId": {
             "type": "string"
+          },
+          "selectionGuide": {
+            "type": "string"
+          },
+          "interpretationGuide": {
+            "type": "object",
+            "properties": {
+              "selections": {
+                "type": "string"
+              },
+              "cornerValue": {
+                "type": "string"
+              },
+              "hidden": {
+                "type": "string"
+              },
+              "participation": {
+                "type": "string"
+              },
+              "topicFit": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "hidden",
+              "participation",
+              "topicFit"
+            ],
+            "additionalProperties": {}
           },
           "entities": {
             "type": "array",
@@ -347,7 +376,7 @@
     {
       "name": "read_entity",
       "title": "Read a topic or resource",
-      "description": "Read one published entity by kind and ID. Topics and Pulses include their complete ordered quality inventory, preparation keys, contextual meanings and current revision. No account required.",
+      "description": "Understand a chosen topic, Pulse, quality or article before taking the next step. Read its published entity by kind and ID. Topics and Pulses include their complete ordered quality inventory, preparation keys, contextual meanings and current revision. No account required.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -705,7 +734,7 @@
     {
       "name": "find_connections",
       "title": "Explore related topics and resources",
-      "description": "Explore named public relationships in either direction. Follow topic qualities, related inquiries and connected reading to find the next useful step.",
+      "description": "Broaden or refine an inquiry through its qualities, related topics and connected reading. Follow named public relationships in either direction.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -813,6 +842,35 @@
           },
           "snapshotId": {
             "type": "string"
+          },
+          "selectionGuide": {
+            "type": "string"
+          },
+          "interpretationGuide": {
+            "type": "object",
+            "properties": {
+              "selections": {
+                "type": "string"
+              },
+              "cornerValue": {
+                "type": "string"
+              },
+              "hidden": {
+                "type": "string"
+              },
+              "participation": {
+                "type": "string"
+              },
+              "topicFit": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "hidden",
+              "participation",
+              "topicFit"
+            ],
+            "additionalProperties": {}
           },
           "connections": {
             "type": "array",
