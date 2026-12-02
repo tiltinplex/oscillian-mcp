@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Oscillian
 import { writeFile } from 'node:fs/promises';
 import { rpc } from '../examples/discover.mjs';
 const root = new URL('../', import.meta.url);

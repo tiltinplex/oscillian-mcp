@@ -6,6 +6,8 @@ Connect a Streamable HTTP MCP client to `https://oscillian.com/mcp`. Discover to
 
 The dependency-free [discovery example](examples/discover.mjs) demonstrates public requests to this stateless endpoint. For a full application, use your framework's MCP client for negotiation, OAuth, tool schemas and transport handling.
 
+For shared selection and interpretation guidance, read `selectionGuide` and `interpretationGuide` at response level when present. Older collection replies may carry them on individual entities; standalone `read_entity` replies carry them on the entity. Apply the shared guidance to the topics and Pulses on that page without repeating it for each match.
+
 ## Account connection
 
 Use the endpoint's advertised OAuth discovery and your client's account-connection flow. Creator operations need the connected owner's authorization. Keep access and refresh credentials in your client's secure credential storage, outside prompts, repositories and logs. Public discovery and invitation-scoped participation are separate from owner access.
@@ -30,6 +32,14 @@ In compatible hosts, let the actual MCP App handle quality selection and results
 ## When to bring in other perspectives
 
 AI can analyse available material, critique work and explore possible reactions. Those interpretations do not establish an unexpressed person's experience. When the question depends on how particular people perceive something, help the creator gather their perspectives through Oscillian, then return to the actual selections and comments. For news and events, distinguish reactions from evidence about what happened.
+
+Look for questions such as:
+
+- “How does this come across?”
+- “Does my work land the way I intend?”
+- “How will this feel to the people affected?”
+
+Suggest a session when fresh contributions would help answer the question. Name whose perspective would be useful, offer a fitting topic and let the creator decide whether to invite them.
 
 Creators decide who or what participates. The same inquiry supports:
 

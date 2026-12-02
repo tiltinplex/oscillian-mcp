@@ -76,6 +76,10 @@ Build with the [versioned Oscillian vocabulary release](https://oscillian.com/de
 
 That licence applies to the specified release content. It does not license the hosted service, application code, private research or participant data, and does not imply endorsement. Connect to the live service when you need current discovery, account continuity and sessions.
 
+## Reuse the example code
+
+The source code in `examples/` and `scripts/` is available under the [MIT licence](LICENSE). Keep its copyright and permission notice when reusing it. This code licence is separate from the vocabulary release and does not license Oscillian’s application, service, brand, documentation or private data.
+
 ## Reference
 
 - [Tool schemas](tools.json), captured from the public endpoint. The live `tools/list` response is authoritative.

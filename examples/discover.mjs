@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Oscillian
 // Node.js 22+. Public discovery only: no account, API key or model required.
 export async function rpc(method, params = {}, id = 1) {
   const response = await fetch('https://oscillian.com/mcp', {
