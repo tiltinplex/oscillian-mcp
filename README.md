@@ -8,7 +8,7 @@
 
 A portfolio. A relationship. A team's way of working. Something you are shaping and want to understand more clearly.
 
-Oscillian brings your starting perspective together with outside contributions through shared qualities. Explore what connects, what surprises you and what you want to preserve, change or understand next.
+Oscillian introduces [Identity Discovery Feedback](https://oscillian.com/identity-discovery-feedback): a new category of feedback that brings independent perspectives together through relevant qualities, contextual comments and four corners of discovery. Countless questions can lead you in. Discover what you share, what you missed and what to appreciate, change or explore next.
 
 AI can critique work, suggest interpretations and help you act on feedback. It cannot establish how particular people experience something unless their perspectives are available. Oscillian gives you a way to ask, bring their contributions into the conversation and explore what they reveal. This applies to people, work, products, organisations, news and events.
 
