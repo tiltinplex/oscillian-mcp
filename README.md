@@ -24,7 +24,7 @@ https://oscillian.com/mcp
 
 Find [Oscillian in Claude's directory](https://claude.ai/directory/oscillian), or add this URL in a compatible client's remote MCP connection settings. Public discovery works without an Oscillian account. Connect your account through OAuth to prepare and manage your sessions and return to your results.
 
-Compatible MCP App hosts display the quality picker and Four Corners inside the conversation. Other MCP clients can use the structured tools and web links. Invitation recipients can respond on the web without an account.
+Compatible MCP App hosts display the quality picker and four corners of discovery inside the conversation. Other MCP clients can use the structured tools and web links. Invitation recipients can respond on the web without an account.
 
 Try asking:
 
@@ -44,37 +44,15 @@ node examples/discover.mjs "creative work"
 
 The example connects to the real endpoint and searches published topics. It needs no dependencies, API key or account and creates no session. It prints topic references and available context for the next step.
 
-## From a question to discovery
+## Explore the experience
 
-1. **Find a topic.** Discover a fitting inquiry and read its complete qualities and meanings.
-2. **Start with your perspective.** Choose what fits your view and introduce the particular situation. Your selections stay private from respondents.
-3. **Invite perspectives.** Create an invitation and share it with the people or AI you want to hear from. Respondents choose independently from the same qualities.
-4. **Explore your Four Corners.** Return to the selections and original comments with your assistant.
+The live [methodology](https://oscillian.com/identity-discovery-feedback) explains the inquiry and the [four corners of discovery](https://oscillian.com/glossary#four-corners-of-discovery). Explore current [Topics](https://oscillian.com/ontology/topics) and [Pulse](https://oscillian.com/pulse), or see the [authenticated integration workflow and enterprise example](INTEGRATION.md).
 
-| Corner | Relationship between selections |
-| --- | --- |
-| Aligned | Selected by you and at least one respondent |
-| Revealed | Selected by respondents, not by you |
-| Hidden | Selected by you, not by respondents |
-| Untapped | Selected by neither within this session's inventory |
-
-Each quality carries meaning of its own. Comments add context. The corners help you explore relationships between perspectives; a non-selection does not establish absence, and alignment is not necessarily consensus.
-
-## Many ways in
-
-Featured Topics include interpersonal relationships, brand and reputation, skills and capability, professional identity, thought leadership, creative work, user experience, social presence, fashion and style, and team culture.
-
-**Pulses bring news and events into the conversation.** Explore how a shared moment lands, contribute your perspective and read public results when available.
-
-**For teams and enterprise agents:** a manager can explore how colleagues experience working across branches. Their agents can help prepare the inquiry and bring permitted context into contributions. Shared qualities make the perspectives comparable; original comments preserve what each contributor noticed. Keep human experience and agent interpretation identifiable when preparing contributions. Your existing agents retain their own reasoning and coordination.
-
-See the [authenticated journey and integration notes](INTEGRATION.md).
+Product meaning, participation and current connection behavior come from the live website and published MCP responses. This kit provides executable examples and client integration guidance.
 
 ## Reuse the public vocabulary
 
-Build with the [versioned Oscillian vocabulary release](https://oscillian.com/developers/vocabulary/2026-12-02.1.json). Its explicitly identified records and guidance are available under CC BY 4.0, with Oscillian attribution, a licence link and an indication of changes. See the [release scope and attribution instructions](https://oscillian.com/developers#vocabulary).
-
-That licence applies to the specified release content. It does not license the hosted service, application code, private research or participant data, and does not imply endorsement. Connect to the live service when you need current discovery, account continuity and sessions.
+See the live [vocabulary release, licence scope and attribution instructions](https://oscillian.com/developers#vocabulary). Apply the terms of the exact downloaded release. Use the connected service for current discovery and sessions.
 
 ## Reuse the example code
 
