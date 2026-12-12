@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.oscillian/oscillian",
-  "description": "Oscillian: discover how others experience what matters to you, with your AI alongside you.",
+  "description": "See what others notice about you, your work or your team. Explore their feedback with your AI.",
   "title": "Oscillian",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "websiteUrl": "https://oscillian.com/developers",
   "icons": [
     {

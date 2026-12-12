@@ -4,15 +4,19 @@
 
 ## Turn Blind Spots Into Breakthroughs
 
-**Discover how other people experience what matters to you, with your AI alongside you.**
+**What do people notice about you that you might be missing?**
 
-A portfolio. A relationship. A team's way of working. Something you are shaping and want to understand more clearly.
+In Oscillian’s fictional [Professional Presence demo](https://oscillian.com/session-results/professional-presence-demo), 12 of 24 people chose *Confident*. Twelve chose *Reliable*. Nobody chose both.
 
-Oscillian introduces [Identity Discovery Feedback](https://oscillian.com/identity-discovery-feedback): a new category of feedback that brings independent perspectives together through relevant qualities, contextual comments and four corners of discovery. Countless questions can lead you in. Discover what you share, what you missed and what to appreciate, change or explore next.
+Now imagine these were your results. Where would you take the conversation with your AI?
 
-AI can critique work, suggest interpretations and help you act on feedback. It cannot establish how particular people experience something unless their perspectives are available. Oscillian gives you a way to ask, bring their contributions into the conversation and explore what they reveal. This applies to people, work, products, organisations, news and events.
+> Compare the comments from the people who chose *Reliable* with those who chose *Confident*. What did each group notice about me? What could I ask them next?
 
-[Explore Oscillian](https://oscillian.com) · [Connect your assistant](https://oscillian.com/developers) · [Watch the real ChatGPT App demonstration](https://www.youtube.com/watch?v=IkJT-YlCMII)
+[Oscillian](https://oscillian.com) brings independent perspectives into your AI conversation. Ask about your work, a relationship or how your team works together. Choose the qualities you see, then share a link. Each person chooses independently from the same set and can add a comment.
+
+The [Four Corners of Discovery](https://oscillian.com/glossary#four-corners-of-discovery) show where your choices overlap, where they differ and which qualities nobody picked. Read the comments with your AI and decide what to keep, change or explore next.
+
+[Connect your assistant](https://oscillian.com/developers) · [Watch the ChatGPT App demo](https://www.youtube.com/watch?v=IkJT-YlCMII) · [Explore Identity Discovery Feedback](https://oscillian.com/identity-discovery-feedback)
 
 ## Connect
 
@@ -67,4 +71,4 @@ The source code in `examples/` and `scripts/` is available under the [MIT licenc
 - [Verified Glama listing](https://glama.ai/mcp/connectors/com.oscillian/oscillian).
 - [Privacy](https://oscillian.com/privacy) and [contact](https://oscillian.com/contact).
 
-This repository contains integration documentation and examples for the hosted service. The demonstration uses fictional contributions. It is not the Oscillian application source.
+This repository contains integration documentation and examples for the hosted service. It is not the Oscillian application source.
