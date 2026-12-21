@@ -14,13 +14,13 @@ Now imagine these were your results. Where would you take the conversation with 
 
 [Oscillian](https://oscillian.com) brings independent perspectives into your AI conversation. Ask about your work, a relationship or how your team works together. Choose the qualities you see, then share a link. Each person chooses independently from the same set and can add a comment.
 
-The [Four Corners of Discovery](https://oscillian.com/glossary#four-corners-of-discovery) show where your choices overlap, where they differ and which qualities nobody picked. Read the comments with your AI and decide what to keep, change or explore next.
+The [four corners of discovery](https://oscillian.com/glossary#four-corners-of-discovery) show where your choices overlap, where they differ and which qualities nobody picked. Read the comments with your AI and decide what to keep, change or explore next.
 
 [Connect your assistant](https://oscillian.com/developers) · [Watch the ChatGPT App demo](https://www.youtube.com/watch?v=IkJT-YlCMII) · [Explore Identity Discovery Feedback](https://oscillian.com/identity-discovery-feedback)
 
 ## Connect
 
-Remote MCP endpoint, using Streamable HTTP:
+Connect to the remote MCP endpoint over Streamable HTTP.
 
 ```text
 https://oscillian.com/mcp
@@ -30,27 +30,27 @@ Find [Oscillian in Claude's directory](https://claude.ai/directory/oscillian), o
 
 Compatible MCP App hosts display the quality picker and four corners of discovery inside the conversation. Other MCP clients can use the structured tools and web links. Invitation recipients can respond on the web without an account.
 
-Try asking:
+Try one of these questions.
 
 > Help me explore how my portfolio comes across to people seeing it for the first time.
 
 > I want to understand what our team notices about working together.
 
-> Find a Pulse about news or an event I can explore.
+> Find a pulse about a news story I can explore.
 
 ## Try public discovery now
 
-With Node.js 22 or later, from this repository:
+Run the example from the repository root with Node.js 22 or later.
 
 ```sh
 node examples/discover.mjs "creative work"
 ```
 
-The example connects to the real endpoint and searches published topics. It needs no dependencies, API key or account and creates no session. It prints topic references and available context for the next step.
+The example negotiates MCP `2025-11-25` and searches published topics on the live endpoint. It needs no dependencies, API key or account and creates no session. It prints topic references and available context for the next step.
 
 ## Explore the experience
 
-The live [methodology](https://oscillian.com/identity-discovery-feedback) explains the inquiry and the [four corners of discovery](https://oscillian.com/glossary#four-corners-of-discovery). Explore current [Topics](https://oscillian.com/ontology/topics) and [Pulse](https://oscillian.com/pulse), or see the [authenticated integration workflow and enterprise example](INTEGRATION.md).
+The live [methodology](https://oscillian.com/identity-discovery-feedback) explains the inquiry and the [four corners of discovery](https://oscillian.com/glossary#four-corners-of-discovery). Explore [topics](https://oscillian.com/ontology/topics) and [Oscillian Pulse](https://oscillian.com/pulse). Follow the [integration workflow](INTEGRATION.md) to bring a question from your own application into Oscillian and use the discoveries where the question began.
 
 Product meaning, participation and current connection behavior come from the live website and published MCP responses. This kit provides executable examples and client integration guidance.
 
@@ -68,7 +68,7 @@ The source code in `examples/` and `scripts/` is available under the [MIT licenc
 - [Registry manifest](server.json) for `com.oscillian/oscillian`.
 - [Live integration facts](https://oscillian.com/developers/mcp.json).
 - [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.oscillian%2Foscillian/versions/latest).
-- [Verified Glama listing](https://glama.ai/mcp/connectors/com.oscillian/oscillian).
+- [Oscillian on Glama](https://glama.ai/mcp/connectors/com.oscillian/oscillian).
 - [Privacy](https://oscillian.com/privacy) and [contact](https://oscillian.com/contact).
 
 This repository contains integration documentation and examples for the hosted service. It is not the Oscillian application source.

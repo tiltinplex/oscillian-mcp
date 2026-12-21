@@ -3,10 +3,10 @@
     {
       "name": "discover_entities",
       "title": "Explore topics and qualities",
-      "description": "Find a fitting inquiry when someone wants to understand how they, their work or a shared moment come across. Search published topics, qualities, articles and Pulses. kind filters the entity type. include_preparation returns up to three topic or Pulse matches with exact slugs, revisions and complete ordered quality inventories. Results include links and pagination through nextOffset. No account required.",
+      "description": "Find a fitting inquiry when someone wants to understand how they, their work or a shared moment come across. Search published topics, qualities, articles and pulses. kind filters the entity type. include_preparation returns up to three topic or pulse matches with exact slugs, revisions and complete ordered quality inventories. Results include links and pagination through nextOffset. No account required.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "query": {
             "default": "",
@@ -40,7 +40,7 @@
           },
           "include_preparation": {
             "default": false,
-            "description": "Include exact slugs, current revisions and complete quality inventories for topic or Pulse preparation.",
+            "description": "Include exact slugs, current revisions and complete quality inventories for topic or pulse preparation.",
             "type": "boolean"
           }
         },
@@ -52,9 +52,6 @@
         "openWorldHint": false,
         "title": "Explore topics and qualities"
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "_meta": {
         "securitySchemes": [
           {
@@ -63,7 +60,7 @@
         ]
       },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "releaseId": {
@@ -376,10 +373,10 @@
     {
       "name": "read_entity",
       "title": "Read a topic or resource",
-      "description": "Understand a chosen topic, Pulse, quality or article before taking the next step. Read its published entity by kind and ID. Topics and Pulses include their complete ordered quality inventory, preparation keys, contextual meanings and current revision. No account required.",
+      "description": "Understand a chosen topic, pulse, quality or article before taking the next step. Read its published entity by kind and ID. Topics and pulses include their complete ordered quality inventory, preparation keys, contextual meanings and current revision. No account required.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "ref": {
             "type": "object",
@@ -420,9 +417,6 @@
         "openWorldHint": false,
         "title": "Read a topic or resource"
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "_meta": {
         "securitySchemes": [
           {
@@ -431,7 +425,7 @@
         ]
       },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "releaseId": {
@@ -734,10 +728,10 @@
     {
       "name": "find_connections",
       "title": "Explore related topics and resources",
-      "description": "Broaden or refine an inquiry through its qualities, related topics and connected reading. Follow named public relationships in either direction.",
+      "description": "List public entities linked to a known topic, quality, article or pulse. Start with a ref from discover_entities and follow incoming or outgoing relationships to explore related material. Use read_entity for details about the starting entity itself.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "ref": {
             "type": "object",
@@ -823,9 +817,6 @@
         "openWorldHint": false,
         "title": "Explore related topics and resources"
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "_meta": {
         "securitySchemes": [
           {
@@ -834,7 +825,7 @@
         ]
       },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "releaseId": {
@@ -1159,8 +1150,8 @@
       "title": "Prepare your starting perspective",
       "description": "Prepare or edit a private account draft using the exact current inventory revision and quality keys. Every save requires a UUID request_id, reused only for identical retries. Returns the saved preview, version and content hash, with an interactive quality picker in supported hosts. resume: true with draft_id returns the existing preview without changes or a request_id. Requires account authorization. Does not create an invitation or send messages.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "resume": {
             "description": "Return the existing draft preview without saving changes. Supply draft_id for an account connection; a draft-scoped connection uses its bound draft.",
@@ -1186,7 +1177,7 @@
             "description": "Required for every new draft or edit. Generate a UUID and retain it for identical retries. Omit only when resume is true."
           },
           "topic_slug": {
-            "description": "Exact topic or Pulse slug returned by discovery; required for a new draft.",
+            "description": "Exact topic or pulse slug returned by discovery; required for a new draft.",
             "type": "string",
             "minLength": 1,
             "maxLength": 160
@@ -1226,9 +1217,6 @@
         "openWorldHint": false,
         "title": "Prepare your starting perspective"
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "_meta": {
         "securitySchemes": [
           {
@@ -1243,7 +1231,7 @@
         }
       },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "status": {
@@ -1375,8 +1363,8 @@
       "title": "Create an invitation",
       "description": "Create a session and invitation from the specified saved draft version and content hash. Requires account authorization with create_session permission. Returns the respondent invitation, editable invitation message and private creator results URL. Respondents need no account; creator selections remain private. Sends no messages. Identical version/hash retries are idempotent.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "draft_id": {
             "type": "string",
@@ -1415,9 +1403,6 @@
         "openWorldHint": false,
         "title": "Create an invitation"
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "_meta": {
         "securitySchemes": [
           {
@@ -1430,7 +1415,7 @@
         ]
       },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "status": {
@@ -1478,11 +1463,11 @@
     },
     {
       "name": "read_session_results",
-      "title": "Explore your Four Corners",
-      "description": "Read a session owned by the connected account, including captured vocabulary, starting perspective, contributions, comments and Four Corners. All saved contributions form one result; counts represent saved contributions. Includes the private results URL and an interactive Four Corners view in supported hosts. Requires owner authorization; a respondent invitation does not grant access.",
+      "title": "Explore your four corners of discovery",
+      "description": "Read a session owned by the connected account, including captured vocabulary, starting perspective, contributions, comments and the four corners of discovery. All saved contributions form one result; counts represent saved contributions. Includes the private results URL and an interactive view of the four corners of discovery in supported hosts. Requires owner authorization; a respondent invitation does not grant access.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "session_id": {
             "type": "string",
@@ -1500,10 +1485,7 @@
         "readOnlyHint": true,
         "destructiveHint": false,
         "openWorldHint": false,
-        "title": "Explore your Four Corners"
-      },
-      "execution": {
-        "taskSupport": "forbidden"
+        "title": "Explore your four corners of discovery"
       },
       "_meta": {
         "securitySchemes": [
@@ -1519,7 +1501,7 @@
         }
       },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "public_pulse": {
@@ -2145,10 +2127,10 @@
     {
       "name": "list_sessions",
       "title": "Find your feedback sessions",
-      "description": "Find your saved drafts and sessions, with response counts and latest response dates. Use query, pagination and include_trash to manage daily work.",
+      "description": "Find drafts and sessions in your connected account by title, or browse them when you do not know the ID. Session entries include response counts and latest response dates. Use the returned ID with read_draft for a draft preview or read_session_results for the four corners of discovery.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "query": {
             "default": "",
@@ -2184,9 +2166,6 @@
         "openWorldHint": false,
         "title": "Find your feedback sessions"
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "_meta": {
         "securitySchemes": [
           {
@@ -2198,7 +2177,7 @@
         ]
       },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "total": {
@@ -2371,8 +2350,8 @@
       "title": "Read your saved draft",
       "description": "Read your saved draft and its current version before continuing from browser or chat.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "draft_id": {
             "type": "string",
@@ -2392,9 +2371,6 @@
         "openWorldHint": false,
         "title": "Read your saved draft"
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "_meta": {
         "securitySchemes": [
           {
@@ -2406,7 +2382,7 @@
         ]
       },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "status": {
@@ -2536,10 +2512,10 @@
     {
       "name": "read_invitation",
       "title": "Retrieve your invitation",
-      "description": "Retrieve an existing owned session invitation, its open/closed status and the website embed URL and HTML when enabled. Sends no messages.",
+      "description": "Retrieve the invitation link for a session you own after create_session. If you only know the title, find its ID with list_sessions first. Returns the invitation status and, when embedding is enabled, the embed URL and HTML. Sends no messages.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "session_id": {
             "type": "string",
@@ -2559,9 +2535,6 @@
         "openWorldHint": false,
         "title": "Retrieve your invitation"
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "_meta": {
         "securitySchemes": [
           {
@@ -2573,7 +2546,7 @@
         ]
       },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "embed": {
@@ -2640,10 +2613,10 @@
     {
       "name": "manage_session",
       "title": "Manage your feedback session",
-      "description": "Change an owned session: favourite, close/reopen responses, move to trash, restore, withdraw_public from combined Pulse results, or enable/disable website embeds. Requires the current control_version as version. Embed access is independent of invitation access. Closing or trashing does not withdraw publication.",
+      "description": "Change an owned session: favourite, close/reopen responses, move to trash, restore, withdraw_public from combined pulse results, or enable/disable website embeds. Requires the current control_version as version. Embed access is independent of invitation access. Closing or trashing does not withdraw publication.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "session_id": {
             "type": "string",
@@ -2670,7 +2643,7 @@
               "enable_embed",
               "disable_embed"
             ],
-            "description": "Management action. trash is recoverable; withdraw_public removes this session from combined Pulse totals. Embeds are controlled separately from invitations."
+            "description": "Management action. trash is recoverable; withdraw_public removes this session from combined pulse totals. Embeds are controlled separately from invitations."
           }
         },
         "required": [
@@ -2686,9 +2659,6 @@
         "openWorldHint": true,
         "title": "Manage your feedback session"
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "_meta": {
         "securitySchemes": [
           {
@@ -2700,7 +2670,7 @@
         ]
       },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "session_id": {
@@ -2739,10 +2709,10 @@
     {
       "name": "submit_contribution",
       "title": "Submit your perspective",
-      "description": "Save a contribution using a creator-shared invitation and exact captured quality IDs. Name and comment are optional. Eligible Pulse responses publish quality totals; names and comments remain within the session. The receipt includes a public withdrawal link. request_id identifies an identical retry. Requires an open invitation, not an account.",
+      "description": "Save a contribution using a creator-shared invitation and exact captured quality IDs. Name and comment are optional. Eligible pulse responses publish quality totals; names and comments remain within the session. The receipt includes a public withdrawal link. request_id identifies an identical retry. Requires an open invitation, not an account.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "invitation_url": {
             "type": "string",
@@ -2775,7 +2745,7 @@
           },
           "comment": {
             "default": "",
-            "description": "Optional explanation of the respondent perspective. Kept within the session, excluded from public Pulse totals.",
+            "description": "Optional explanation of the respondent perspective. Kept within the session, excluded from public pulse totals.",
             "type": "string",
             "maxLength": 2000
           }
@@ -2794,9 +2764,6 @@
         "openWorldHint": true,
         "title": "Submit your perspective"
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "_meta": {
         "securitySchemes": [
           {
@@ -2805,7 +2772,7 @@
         ]
       },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "status": {
@@ -2846,8 +2813,8 @@
       "title": "Read an invitation brief",
       "description": "Read the captured brief and complete quality inventory for a creator-shared respondent invitation. Creator selections and other contributions stay hidden. Includes an interactive response picker in supported hosts. Requires a valid invitation, not an account.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "invitation_url": {
             "type": "string",
@@ -2867,9 +2834,6 @@
         "openWorldHint": false,
         "title": "Read an invitation brief"
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "_meta": {
         "securitySchemes": [
           {
@@ -2881,7 +2845,7 @@
         }
       },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "publication": {

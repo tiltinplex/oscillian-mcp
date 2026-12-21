@@ -1,58 +1,61 @@
 # Integrating Oscillian
 
-Use the [live developer reference](https://oscillian.com/developers) and advertised MCP schemas for current behavior. This document supplies client workflow guidance; product definitions remain on the live website.
+Start with the question your user is trying to answer. Whose experience could change what they decide? An assistant can help identify that person, frame the question and bring their response back to the work that prompted it.
 
 ## Public discovery
 
-Connect a Streamable HTTP MCP client to `https://oscillian.com/mcp`. Discover tools through `tools/list`; discover public topics and Pulses with `discover_entities`, then pass the returned reference to `read_entity`. Use `find_connections` to explore related material.
+Use the [live developer reference](https://oscillian.com/developers) and [machine-readable connection guide](https://oscillian.com/developers/mcp.json). Connect a Streamable HTTP client to `https://oscillian.com/mcp`. The [discovery example](examples/discover.mjs) connects and searches without an account. For an application, use your framework’s MCP client for negotiation, transport and OAuth.
 
-The dependency-free [discovery example](examples/discover.mjs) demonstrates public requests to this stateless endpoint. For a full application, use your framework's MCP client for negotiation, OAuth, tool schemas and transport handling.
+Read `tools/list` for current input and output schemas and `oscillian://inquiry-contract` for the meaning of identifiers, revisions and results. The contract, protocol and vocabulary have separate versions.
 
-For shared selection and interpretation guidance, read `selectionGuide` and `interpretationGuide` at response level when present. Older collection replies may carry them on individual entities; standalone `read_entity` replies carry them on the entity. Apply the shared guidance to the topics and Pulses on that page without repeating it for each match.
+Search published topics and pulses with `discover_entities`. Pass a returned `ref` to `read_entity` for the complete inventory or explore relationships with `find_connections`. To get up to three complete inventories during discovery, pass `include_preparation: true` and follow `nextOffset` for more.
+
+Read `selectionGuide` and `interpretationGuide` once per page when supplied at the response level. A standalone `read_entity` carries guidance on the entity. Older collection replies may also provide guidance on individual entities.
 
 ## Account connection
 
-Use the endpoint's advertised OAuth discovery and your client's account-connection flow. Creator operations need the connected owner's authorization. Keep access and refresh credentials in your client's secure credential storage, outside prompts, repositories and logs. Public discovery and invitation-scoped participation are separate from owner access.
-
-Read the current input schema before calling a tool. Use returned identifiers, revision values and request fields rather than inventing them. Recover existing drafts and sessions before retrying a write whose outcome is uncertain.
+Use the endpoint’s advertised OAuth flow and request only the permissions the owner needs for this workflow. Store credentials in the client’s secure credential store. Keep them out of prompts, repositories and logs. A new client needs its own authorised access to private history. Recover existing drafts and sessions before retrying a write whose outcome is uncertain.
 
 ## A complete inquiry
 
 | Step | Tool | What to preserve |
 | --- | --- | --- |
-| Discover | `discover_entities` | The person's actual question, topic versus Pulse context |
-| Read | `read_entity` | Full quality inventory, meanings and current inventory revision |
-| Prepare | `prepare_session` | Owner's intended selections, title and introduction; editable draft |
-| Create | `create_session` | Current draft version and required confirmation fields from the schema |
-| Respond | `read_response_brief`, `submit_contribution` | Invitation scope and the respondent's independent selections |
-| Return | `list_sessions`, `read_session_results` | Owner access, original contributions and exact four corners of discovery |
+| Discover | `discover_entities`, `find_connections` | The question, the situation and whose perspective matters |
+| Read | `read_entity` | The exact topic or pulse, its inventory revision, meanings and preparation keys |
+| Prepare | `prepare_session`, `read_draft` | The creator’s private choices, title, introduction and editable draft |
+| Create | `create_session` | The reviewed `draft_id`, `draft_version` and `content_hash` |
+| Share | `read_invitation`, `manage_session` | The respondent link, invitation status and optional [website embed](https://oscillian.com/developers#website-responses) |
+| Respond | `read_response_brief`, `submit_contribution` | The invitation and the respondent’s independent choices using the item IDs in that brief |
+| Return | `list_sessions`, `read_session_results` | Owner access, original contributions, comments and the four corners of discovery |
 
-Creating an invitation does not send it. Let the creator decide where to share it. For a demonstration, explicitly use fictional input and label it. Never generate responses and present them as real participants' experiences.
+Use a fresh UUID as `request_id` for each draft save or contribution. Reuse it only for an identical retry. To reopen a saved draft in the picker, use `prepare_session` with `resume: true` and its `draft_id`. If a draft or inventory has changed, reread it before continuing.
 
-In compatible hosts, let the actual MCP App handle quality selection and results interaction. The textual tool result and App display are distinct: do not claim an App failed to render solely because its rendering is not visible to the language model.
+Creating an invitation sends no messages. Share the respondent link through the creator’s chosen channel. Keep the creator’s results link private. Respondents need no account. They choose without seeing the creator’s selections or other individual responses.
+
+For a pulse, check the preview and response brief for public participation details. Explain when selections contribute to combined public totals. Names, comments and starting selections stay within the session. Preserve any withdrawal link for the respondent.
+
+Compatible MCP App hosts display the picker and results inside the conversation. Verify the interactive view in the host separately from the tool response. Other clients can use structured results and returned links.
 
 ## Preserve contribution evidence
 
-For when and why to invite fresh perspectives, use the [live AI workflow explanation](https://oscillian.com/developers#perspective-discovery). For result meaning, use returned `interpretationGuide` and the [live reading guidance](https://oscillian.com/glossary#reading-your-results).
+Follow the [AI workflow guidance](https://oscillian.com/developers#perspective-discovery) and [guidance for reading results](https://oscillian.com/glossary#reading-your-results). Preserve original selections, comments and recorded provenance. Describe authorship only when supported by the evidence. Neither a browser nor an MCP connection identifies who contributed. If the origin is unknown, leave it unknown. No authorship declaration is required.
 
-Carry original selections, comments and recorded provenance through the client. A session can contain human and AI contributions together. Describe origin only when supported by contributor information and evidence; otherwise leave it unknown. Using a browser or MCP does not prove authorship. Do not introduce a mandatory authorship declaration or separate result model.
+An interview, review or observation can inspire an inquiry. Keep the original account distinct from an assistant’s interpretation. If an assistant maps a customer’s words to qualities, those choices are the assistant’s interpretation. To hear from that customer, invite them to choose independently. Label fictional demonstrations and simulations clearly.
 
 ## Vocabulary reuse and attribution
 
-Follow the live [vocabulary release, licence scope and attribution instructions](https://oscillian.com/developers#vocabulary) for the exact package you reuse.
-
-For live inquiries, use the service's current inventory revisions and returned references. A downloaded vocabulary release is not authority to replace captured session vocabulary or invent preparation keys.
+Follow the [vocabulary release, licence scope and attribution instructions](https://oscillian.com/developers#vocabulary) for the exact package you reuse. Use current preparation keys for the selected inventory and captured item IDs for the invitation. A downloaded vocabulary package grants no access to private sessions.
 
 ## Enterprise example
 
-A manager asks how working together feels across branches. Their assistant finds Team & Culture Alignment and reads its complete inventory. The manager prepares a specific introduction and starting view, then shares the invitation with relevant colleagues or their agents. Each contributes from its own experience or identified evidence. The manager returns to the combined result and explores differences alongside the original comments.
+A manager wants to understand how working together feels across branches. Their assistant finds Team & Culture Alignment, reads its inventory and helps the manager prepare a specific introduction and private starting view. Colleagues or their agents contribute independently. Several agents interpreting the same report still draw on one source.
 
-Oscillian supplies the shared inquiry and preserved contributions. Your framework decides how to coordinate agents. Multiple agents reading one source do not create multiple independent human experiences. No framework-specific adapter is required by the MCP endpoint; each client's OAuth and App support should be tested in that client.
+Back in the team’s planning tool, the manager reviews the permitted results alongside the original comments. Which practice should another branch try? Whose experience would help the team decide? Keep the evidence, interpretation and proposed action distinct. Check access before sharing anything with another team or application.
+
+Each client can use the same hosted endpoint without a framework-specific adapter. Verify OAuth, independent participation, results access and App support in each host before recommending the workflow.
 
 ## Maintaining this kit
 
-Run `node scripts/refresh-public-metadata.mjs` to refresh the public tool snapshot and official registry manifest. Review the diff before committing. This reads public definitions only and does not touch sessions or invoke a model. Run the discovery example after a metadata update.
+Run `node scripts/refresh-public-metadata.mjs` to refresh the public tool snapshot and registry manifest. Review the diff and run the discovery example. Both commands use public data and leave sessions untouched.
 
-The refresh script updates metadata, not this prose. When changing a client workflow, check its affected claims and links against the live reference; keep product definitions and licence terms there rather than copying them here.
-
-Keep examples small and executable. Add framework-specific examples after testing their complete connection and intended operation, rather than publishing unverified snippets.
+Check affected instructions, examples and links against the live reference. The refresh script updates metadata only. Test a framework’s complete connection and intended operation before publishing a framework-specific example.
