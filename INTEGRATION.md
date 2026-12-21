@@ -52,10 +52,10 @@ A manager wants to understand how working together feels across branches. Their 
 
 Back in the team’s planning tool, the manager reviews the permitted results alongside the original comments. Which practice should another branch try? Whose experience would help the team decide? Keep the evidence, interpretation and proposed action distinct. Check access before sharing anything with another team or application.
 
-Each client can use the same hosted endpoint without a framework-specific adapter. Verify OAuth, independent participation, results access and App support in each host before recommending the workflow.
+Each client can use the same hosted endpoint without a framework-specific adapter.
 
 ## Maintaining this kit
 
 Run `node scripts/refresh-public-metadata.mjs` to refresh the public tool snapshot and registry manifest. Review the diff and run the discovery example. Both commands use public data and leave sessions untouched.
 
-Check affected instructions, examples and links against the live reference. The refresh script updates metadata only. Test a framework’s complete connection and intended operation before publishing a framework-specific example.
+Check affected instructions, examples and links against the live reference. The refresh script updates metadata only. Before recommending a workflow or publishing an example, test it in the target host or framework. Verify OAuth, independent participation, results access and support for any MCP App views used.
