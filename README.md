@@ -1,6 +1,7 @@
 # Oscillian
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tiltinplex/oscillian-mcp)
+[![MCP Badge](https://lobehub.com/badge/mcp/tiltinplex-oscillian-mcp)](https://lobehub.com/mcp/tiltinplex-oscillian-mcp)
 
 ## Turn Blind Spots Into Breakthroughs
 
