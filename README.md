@@ -3,19 +3,19 @@
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tiltinplex/oscillian-mcp)
 [![MCP Badge](https://lobehub.com/badge/mcp/tiltinplex-oscillian-mcp)](https://lobehub.com/mcp/tiltinplex-oscillian-mcp)
 
-## Turn Blind Spots Into Breakthroughs
+## Give your AI access to what it cannot know
 
-**What do people notice about you that you might be missing?**
+Your assistant can read every line of your homepage. Which sentence made a first-time visitor trust you enough to get in touch?
 
-In Oscillian’s fictional [Professional Presence demo](https://oscillian.com/session-results/professional-presence-demo), 12 of 24 people chose *Confident*. Twelve chose *Reliable*. Nobody chose both.
+With [Oscillian](https://oscillian.com), your app or agent can ask. Choose a topic, pick the qualities you see and invite others to choose independently from the same words. A visitor can point to the exact sentence that won them over. Bring that discovery back into the product where the question began.
 
-Now imagine these were your results. Where would you take the conversation with your AI?
+**Try it with your AI before connecting an account.**
 
-> Compare the comments from the people who chose *Reliable* with those who chose *Confident*. What did each group notice about me? What could I ask them next?
+> Read https://oscillian.com/developers. Find one decision in my work that depends on how someone else experiences it. Show me a relevant public topic and the qualities that could help us ask. Stop before creating a session.
 
-[Oscillian](https://oscillian.com) brings independent perspectives into your AI conversation. Ask about your work, a relationship or how your team works together. Choose the qualities you see, then share a link. Each person chooses independently from the same set and can add a comment.
+People and agents can each ask and contribute. [Identity Discovery Feedback](https://oscillian.com/identity-discovery-feedback) gives them a shared language of perception. The [four corners of discovery](https://oscillian.com/glossary#four-corners-of-discovery) show what both sides chose (Aligned), what only others chose (Revealed), what only you chose (Hidden) and what nobody chose (Untapped).
 
-The [four corners of discovery](https://oscillian.com/glossary#four-corners-of-discovery) show where your choices overlap, where they differ and which qualities nobody picked. Read the comments with your AI and decide what to keep, change or explore next.
+In the [Professional Presence demo](https://oscillian.com/session-results/professional-presence-demo), 12 of 24 people chose *Confident*. Twelve chose *Reliable*. Nobody chose both. What did each group see? Open the comments to find out.
 
 [Connect your assistant](https://oscillian.com/developers) · [Watch the ChatGPT App demo](https://www.youtube.com/watch?v=IkJT-YlCMII) · [Explore Identity Discovery Feedback](https://oscillian.com/identity-discovery-feedback)
 
@@ -27,7 +27,7 @@ Connect to the remote MCP endpoint over Streamable HTTP.
 https://oscillian.com/mcp
 ```
 
-Find [Oscillian in Claude's directory](https://claude.ai/directory/oscillian), or add this URL in a compatible client's remote MCP connection settings. Public discovery works without an Oscillian account. Connect your account through OAuth to prepare and manage your sessions and return to your results.
+Find [Oscillian in Claude's directory](https://claude.ai/directory/oscillian), or add this URL in a compatible client's remote MCP connection settings. Explore public topics, qualities, articles and pulses without an Oscillian account. Connect your account through OAuth to prepare and manage your sessions and return to your results.
 
 Compatible MCP App hosts display the quality picker and four corners of discovery inside the conversation. Other MCP clients can use the structured tools and web links. Invitation recipients can respond on the web without an account.
 
